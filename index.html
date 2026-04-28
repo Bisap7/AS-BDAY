@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise for Aakriti! 🌸</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ultra Cute Fonts: Fredoka (Titles), Caveat (Handwriting), Nunito (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Animated Background Blobs -->
+    <div class="bg-shape blob-1"></div>
+    <div class="bg-shape blob-2"></div>
+    <div class="bg-shape blob-3"></div>
+
+    <!-- Canvas for Confetti & Fireworks -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Floating Emojis Container -->
+    <div id="floating-elements"></div>
+
+    <!-- Audio Player -->
+    <audio id="bg-music" loop>
+        <source src="AAKRITI Happy Birthday Song – Happy Birthday to You.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Toggle -->
+    <button id="music-toggle" class="floating-btn jelly-btn">🎵 Play Music</button>
+
+    <!-- Main App -->
+    <main id="app">
+        
+        <!-- PAGE 1: LOADING -->
+        <section class="page active" id="page-0">
+            <div class="glass-card tilt-card text-center">
+                <div class="bouncing-hearts">
+                    <span>💖</span><span>🌸</span><span>✨</span>
+                </div>
+                <h2 class="title mt-2">Hold on a sec...</h2>
+                <p>Loading a very special (and slightly chaotic) surprise.</p>
+                <button class="primary-btn mt-3 jelly-btn" onclick="startExperience()">Open it up! 🎁</button>
+            </div>
+        </section>
+
+        <!-- PAGE 2: WELCOME -->
+        <section class="page" id="page-1">
+            <div class="glass-card tilt-card text-center stagger-elements">
+                <h1 class="title" style="font-size: 4rem;">Hey Aakriti...</h1>
+                <div class="typewriter-container">
+                    <p id="typewriter-text" class="handwritten-text"></p>
+                </div>
+                <div class="nav-buttons mt-3">
+                    <button class="primary-btn jelly-btn" onclick="nextPage()">See more ➔</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: THE "RUDE BUT GOOD" PARAGRAPH -->
+        <section class="page" id="page-2">
+            <div class="glass-card tilt-card text-center stagger-elements relative-box">
+                <h2 class="title">The Brutal Truth 🫣</h2>
+                <div class="message-box">
+                    <p class="wish-text">
+                        Okay, let's be completely honest for a second.<br><br>
+                        You can be way too rude sometimes, and you absolutely <strong>never</strong> take me seriously. Like, ever. 🙄<br><br>
+                        But... despite all the attitude and the constant eye-rolling, deep down, I know you're actually a really good person. And honestly, that's why you are so special.
+                    </p>
+                </div>
+                <div class="nav-buttons mt-3">
+                    <button class="secondary-btn jelly-btn" onclick="prevPage()">🡠 Back</button>
+                    <button class="primary-btn jelly-btn" onclick="nextPage()">Next ➔</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: PHOTO & VIDEO GALLERY (MEMORY VAULT) -->
+      <section class="page" id="page-3">
+    <div class="glass-card text-center stagger-elements" id="gallery-card">
+        <h2 class="title">Your saved memories 🎬</h2>
+        <p class="subtitle handwritten-text" style="font-size: 1.5rem;">
+            Proof that you're lowkey important to me.
+        </p>
+
+        <!-- SCROLLABLE GALLERY -->
+        <div class="memory-vault mt-2">
+
+            <!-- IMAGE -->
+            <div class="memory-item">
+                <img src="IMG_20260118_130318_661.jpg" alt="Memory">
+                <p class="caption">Total Attitude 💅</p>
+            </div>
+
+            <!-- IMAGE -->
+            <div class="memory-item">
+                <img src="IMG_20251201_223238_323.jpg" alt="Memory">
+                <p class="caption">Pookie madam💅</p>
+            </div>
+
+            <!-- VIDEO -->
+            <div class="memory-item">
+                <video controls preload="metadata">
+                    <source src="lv_7469474355743886645_20260118152458.mp4" type="video/mp4">
+                </video>
+                <p class="caption">Rose? Tulip? WHAT'S THAT??? ✨</p>
+            </div>
+
+            
+
+            <!-- VIDEO -->
+            <div class="memory-item">
+                <video controls preload="metadata">
+                    <source src="Record_2025-10-27-16-51-36_1c337646f29875672b5a61192b9010f9.mp4" type="video/mp4">
+                </video>
+                <p class="caption">Cutest ever ✨</p>
+            </div>
+
+            <!-- VIDEO -->
+            <div class="memory-item">
+                <video controls preload="metadata">
+                    <source src="Record_2025-10-28-21-51-56_1c337646f29875672b5a61192b9010f9.mp4" type="video/mp4">
+                </video>
+                <p class="caption">Cutest everrr plus my personal favourite <3</p>
+            </div>
+
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="nav-buttons mt-3">
+            <button class="secondary-btn jelly-btn" onclick="prevPage()">🡠 Back</button>
+            <button class="primary-btn jelly-btn" onclick="nextPage()">Next ➔</button>
+        </div>
+    </div>
+</section>
+
+        <!-- PAGE 5: QUIZ -->
+        <section class="page" id="page-4">
+            <div class="glass-card tilt-card text-center stagger-elements">
+                <h2 class="title">Quick Quiz 🎯</h2>
+                <div id="quiz-container">
+                    <h3 id="quiz-question" style="font-size: 1.3rem;">What is Aakriti's most dominant trait?</h3>
+                    <div class="quiz-options mt-2">
+                        <button class="quiz-btn jelly-btn" onclick="checkQuiz()">Being relentlessly rude</button>
+                        <button class="quiz-btn jelly-btn" onclick="checkQuiz()">Ignoring my existence</button>
+                        <button class="quiz-btn jelly-btn" onclick="checkQuiz()">Having a hidden heart of gold</button>
+                    </div>
+                    <div id="quiz-response" class="hidden mt-2 highlight-box handwritten-text" style="font-size: 1.5rem;"></div>
+                </div>
+                <div class="nav-buttons mt-3">
+                    <button class="secondary-btn jelly-btn" onclick="prevPage()">🡠 Back</button>
+                    <button class="primary-btn jelly-btn" onclick="nextPage()">Next ➔</button>
+                </div>
+            </div>
+        </section>
+
+<!-- PAGE 6: GIFT -->
+<section class="page" id="page-5">
+    <div class="glass-card tilt-card text-center stagger-elements">
+        <h2 class="title">Pick a Box 🎁</h2>
+        <p>Each one has something honest for you 💖</p>
+
+        <div class="gifts-container mt-3">
+            <div class="gift-box" onclick="openGift(this, 'A reminder that you are deeply appreciated 🌸')">🎀</div>
+
+            <div class="gift-box" onclick="openGift(this, 'Proof that your presence makes people happier ✨')">🎀</div>
+
+            <div class="gift-box" onclick="openGift(this, 'Someone out there truly values you more than you know 💌')">🎀</div>
+        </div>
+
+        <div class="nav-buttons mt-4">
+            <button class="secondary-btn jelly-btn" onclick="prevPage()">🡠 Back</button>
+            <button class="primary-btn jelly-btn" onclick="nextPage()">Next ➔</button>
+        </div>
+    </div>
+</section>
+
+        <!-- PAGE 7: CAKE -->
+        <section class="page" id="page-6">
+            <div class="glass-card tilt-card text-center stagger-elements">
+                <h2 class="title">Make a Wish! 🎂</h2>
+                <p>Close your eyes and tap the button.</p>
+                <div class="cake-container mt-3">
+                    <div class="cake">
+                        <div class="candle c1"><div class="flame"></div></div>
+                        <div class="candle c2"><div class="flame"></div></div>
+                        <div class="candle c3"><div class="flame"></div></div>
+                        <div class="icing"></div>
+                        <div class="sponge"></div>
+                    </div>
+                </div>
+                <button class="primary-btn jelly-btn mt-4" onclick="blowCandles()" id="blow-btn">Blow out Candles 💨</button>
+                <div class="nav-buttons mt-3">
+                    <button class="secondary-btn jelly-btn" onclick="prevPage()">🡠 Back</button>
+                    <button class="primary-btn jelly-btn" onclick="nextPage()">Next ➔</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 8: FINAL CELEBRATION -->
+        <section class="page" id="page-7">
+            <div class="glass-card tilt-card text-center stagger-elements transparent-bg">
+                <h1 class="title pulse-glow" style="font-size: 4rem;">Happy Birthday!</h1>
+                <h2 class="handwritten-text highlight-text" style="font-size: 2.5rem; margin-top: -10px;">You Absolute Menace!</h2>
+                <div class="message-box mt-3">
+                    <p class="final-text">
+                        Jokes aside, I hope you have the most beautiful day ever.<br>
+                        Keep smiling, stay exactly the way you are, and may all your dreams come true! 🌍❤️
+                    </p>
+                </div>
+                <div class="nav-buttons mt-4">
+                    <button class="secondary-btn jelly-btn" onclick="prevPage()">🡠 Rewind</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
